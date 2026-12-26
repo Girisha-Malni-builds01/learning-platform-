@@ -1,0 +1,8 @@
+{
+  "slug": "so3-rodrigues-rotation",
+  "title": "SO(3) Rodrigues' Rotation",
+  "track": "Spatial Linear Algebra",
+  "difficulty": "Easy",
+  "vizType": "rotation-3d",
+  "functionName": "rodrigues_rotate"
+}

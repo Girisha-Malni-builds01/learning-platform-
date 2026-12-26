@@ -1,0 +1,7 @@
+{
+  "slug": "amcl-warehouse-localization",
+  "title": "Autonomous Lidar Localization in Cluttered Warehouses",
+  "difficulty": "Medium",
+  "stack": ["Python", "NumPy", "ROS 2", "2D LiDAR"],
+  "stepCount": 7
+}

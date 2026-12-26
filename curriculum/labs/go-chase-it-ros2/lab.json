@@ -1,0 +1,10 @@
+{
+  "slug": "go-chase-it-ros2",
+  "title": "Go Chase It — ROS 2 & Gazebo Harmonic Lab",
+  "subtitle": "Launch a differential-drive mobile robot in Gazebo Harmonic, stream /tf and /scan over Foxglove WebSocket (ws://localhost:8765), and tune closed-loop ball-chasing control.",
+  "rosDistro": "ROS 2 Jazzy",
+  "simulator": "Gazebo Harmonic",
+  "foxglovePort": 8765,
+  "codespacesUrl": "https://codespaces.new/iyaara-robotics/go-chase-it-ros2?quickstart=1",
+  "topics": ["/tf", "/scan", "/cmd_vel", "/odom"]
+}

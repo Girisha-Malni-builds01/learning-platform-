@@ -1,0 +1,11 @@
+{
+  "name": "Iyaara ROS 2 Jazzy + Gazebo Harmonic",
+  "image": "osrf/ros:jazzy-desktop-full",
+  "forwardPorts": [8765],
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ros-jazzy-foxglove-bridge ros-jazzy-ros-gz && colcon build --symlink-install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-iot.vscode-ros", "ms-python.python"]
+    }
+  }
+}
