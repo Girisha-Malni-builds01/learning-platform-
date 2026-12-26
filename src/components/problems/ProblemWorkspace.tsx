@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
-  Bot,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -21,7 +20,6 @@ import {
   Star,
   Sun,
   Terminal,
-  X,
   XCircle,
 } from "lucide-react";
 import { ProblemDefinition, TestCase } from "@/data/problems";
@@ -32,9 +30,11 @@ import {
   markProjectStepDone,
   saveProblemNote,
 } from "@/lib/progress";
+import { recordCloudSubmission, upsertCloudNote } from "@/lib/supabase";
 import { KatexBlock } from "@/components/ui/KatexBlock";
 import { Button, DifficultyBadge, MonoTag } from "@/components/ui/DesignPrimitives";
 import { ProblemVisualizer } from "./ProblemVisualizer";
+import { AskRoboDrawer } from "./AskRoboDrawer";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
@@ -75,9 +75,6 @@ export function ProblemWorkspace({ problem }: { problem: ProblemDefinition }) {
   const [pyStatus, setPyStatus] = useState<PyodideStatus>("idle");
   const [runError, setRunError] = useState<string | null>(null);
   const [submissions, setSubmissions] = useState<SubmissionEntry[]>([]);
-
-  const [roboOpen, setRoboOpen] = useState(false);
-  const [hintIdx, setHintIdx] = useState(0);
 
   const [projectCtx, setProjectCtx] = useState<{ slug: string; step: string } | null>(null);
   const [paperCtx, setPaperCtx] = useState<{ slug: string; step: number } | null>(null);
@@ -211,6 +208,12 @@ export function ProblemWorkspace({ problem }: { problem: ProblemDefinition }) {
         };
         setSubmissions((prev) => [entry, ...prev]);
         setLeftTab("submissions");
+        void recordCloudSubmission({
+          problemId: problem.slug,
+          status: entry.status,
+          code,
+          runtimeMs: entry.runtimeMs,
+        });
       }
     } catch (err) {
       setPyStatus("error");
@@ -553,6 +556,7 @@ export function ProblemWorkspace({ problem }: { problem: ProblemDefinition }) {
                     const val = e.target.value;
                     setNotes(val);
                     saveProblemNote(problem.slug, val);
+                    void upsertCloudNote(problem.slug, val);
                     try {
                       window.localStorage.setItem(
                         `iyaara.notes.${problem.slug}`,
@@ -859,49 +863,18 @@ export function ProblemWorkspace({ problem }: { problem: ProblemDefinition }) {
             </div>
           </div>
 
-          {/* Floating Bottom-Right "Ask Robo" AI Hint Pill */}
-          <div className="absolute bottom-4 right-4 z-20">
-            {roboOpen && (
-              <div className="mb-2.5 w-80 rounded-xl border border-[#22272B] bg-[#121517] p-4 shadow-2xl">
-                <div className="mb-2 flex items-center justify-between">
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#10B981]">
-                    <Bot className="h-4 w-4" />
-                    <span>Robo Hint ({hintIdx + 1}/{problem.hints.length})</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setRoboOpen(false)}
-                    className="text-[#6B7280] hover:text-[#F3F4F6] cursor-pointer"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-                <p className="text-xs leading-relaxed text-[#F3F4F6]">
-                  {problem.hints[hintIdx]}
-                </p>
-                {problem.hints.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setHintIdx((i) => (i + 1) % problem.hints.length)
-                    }
-                    className="mt-3 font-mono text-[11px] text-[#10B981] hover:text-[#22C55E] cursor-pointer"
-                  >
-                    Next hint →
-                  </button>
-                )}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setRoboOpen((o) => !o)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/35 bg-[#121517] px-3.5 py-2 text-xs font-medium text-[#F3F4F6] shadow-lg transition-all hover:border-[#10B981] hover:bg-[#181C1F] cursor-pointer"
-            >
-              <Bot className="h-3.5 w-3.5 text-[#10B981]" />
-              <span>Ask Robo</span>
-            </button>
-          </div>
+          {/* Floating Bottom-Right "Ask Robo" BYOK AI Tutor */}
+          <AskRoboDrawer
+            problemTitle={problem.title}
+            problemDescription={problem.description}
+            learnerCode={code}
+            latestError={
+              results?.find((r) => r.error)?.error ??
+              runError ??
+              null
+            }
+            fallbackHints={problem.hints}
+          />
         </div>
       </div>
     </div>
