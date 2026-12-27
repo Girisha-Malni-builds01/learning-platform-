@@ -1,0 +1,14 @@
+{
+  "slug": "warehouse-logistics-2d",
+  "title": "Project 1: 2D Omnidirectional Warehouse Logistics Robot",
+  "subtitle": "Master bivariate Gaussian uncertainty, 3-wheel omni-drive Jacobians, RFID/proximity likelihood fields, Markov vs. MCL filtering, and 2D Value Iteration in a 100m × 50m facility.",
+  "difficulty": "Medium",
+  "stack": ["Python", "NumPy", "Probabilistic Robotics", "Value Iteration"],
+  "modules": [
+    "warehouse-gaussian-uncertainty",
+    "omni-drive-kinematics",
+    "sensor-likelihood-rfid",
+    "markov-vs-mcl",
+    "value-iteration-smoothing"
+  ]
+}

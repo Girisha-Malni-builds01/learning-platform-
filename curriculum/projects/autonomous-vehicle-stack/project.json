@@ -1,0 +1,13 @@
+{
+  "slug": "autonomous-vehicle-stack",
+  "title": "Project 3: Autonomous Vehicle — SE(2), LiDAR ICP, PoseSLAM & Quintic Trajectories",
+  "subtitle": "Implement planar Lie groups SE(2) & Ackermann kinematics, 2D LiDAR ray-plane ICP with SVD, Gauss-Newton PoseSLAM loop closure, and Frenet quintic lane changes.",
+  "difficulty": "Hard",
+  "stack": ["Python", "NumPy", "SE(2)", "ICP", "PoseSLAM", "Frenet MPC"],
+  "modules": [
+    "se2-ackermann-kinematics",
+    "lidar-ray-icp-svd",
+    "nonlinear-poseslam",
+    "frenet-quintic-trajectories"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "differential-drive-vision",
+  "title": "Project 2: Differential-Drive Mobile Robot & Stereo Vision",
+  "subtitle": "Derive DDR kinematics on Q = R² × [0, 2π), pinhole/stereo triangulation, Sobel 2D convolutions from scratch, RRT planning, and differentiable 1D grid learning.",
+  "difficulty": "Medium",
+  "stack": ["Python", "NumPy", "Stereo Vision", "RRT"],
+  "modules": [
+    "ddr-configuration-kinematics",
+    "pinhole-stereo-triangulation",
+    "sobel-conv2d-scratch",
+    "rrt-and-linegrid"
+  ]
+}

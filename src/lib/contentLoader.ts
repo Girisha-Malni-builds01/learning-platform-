@@ -73,6 +73,9 @@ export function getProjectSlugs(): string[] {
   return Array.from(
     new Set([
       ...base,
+      "warehouse-logistics-2d",
+      "differential-drive-vision",
+      "autonomous-vehicle-stack",
       "amcl-warehouse-localization",
       "manipulator-control",
       "3d-perception-point-clouds",

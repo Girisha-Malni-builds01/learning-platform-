@@ -1,5 +1,5 @@
-import { StudyPlansDashboard } from "@/components/study-plans/StudyPlansDashboard";
+import { ScrollShowcaseLanding } from "@/components/landing/ScrollShowcaseLanding";
 
 export default function HomePage() {
-  return <StudyPlansDashboard />;
+  return <ScrollShowcaseLanding />;
 }

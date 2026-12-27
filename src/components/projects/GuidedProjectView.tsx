@@ -104,7 +104,9 @@ export function GuidedProjectView({ project }: { project: GuidedProject }) {
           <div className="space-y-2.5">
             {project.steps.map((step) => {
               const isDone = completedSteps.includes(step.number);
-              const href = `/problems/${step.problemSlug}?project=${project.slug}&step=${step.number}`;
+              const href = step.lessonSlug
+                ? `/lessons/${step.lessonSlug}`
+                : `/problems/${step.problemSlug}?project=${project.slug}&step=${step.number}`;
 
               return (
                 <Link
@@ -216,7 +218,11 @@ export function GuidedProjectView({ project }: { project: GuidedProject }) {
 
           {/* Bottom Full-Width Emerald CTA Button */}
           <Link
-            href={`/problems/${nextStep.problemSlug}?project=${project.slug}&step=${nextStep.number}`}
+            href={
+              nextStep.lessonSlug
+                ? `/lessons/${nextStep.lessonSlug}`
+                : `/problems/${nextStep.problemSlug}?project=${project.slug}&step=${nextStep.number}`
+            }
             className="block"
           >
             <Button variant="primary" className="h-11 w-full text-sm">
