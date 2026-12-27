@@ -8,7 +8,13 @@ export const PROJECT_2_LESSONS: LessonModule[] = [
     track: "Differential-Drive & Stereo Vision",
     difficulty: "Easy",
     summary:
-      "Model a 2-wheel differential-drive robot (L = 0.5m, r = 0.1m) on Q = R² × [0, 2π), compute wheel center offsets [x ± (L/2)sinθ, y ∓ (L/2)cosθ], and implement exact forward and inverse kinematics.",
+      "Model a 2-wheel differential-drive robot (L = 0.5m, r = 0.1m) on Q = R² × [0, 2π), compute wheel center offsets, and implement exact forward and inverse kinematics.",
+    equations: [
+      {
+        label: "Differential-Drive Kinematics",
+        tex: String.raw`\dot{\phi}_L = \frac{v_x - \frac{L}{2}\omega}{r}, \quad \dot{\phi}_R = \frac{v_x + \frac{L}{2}\omega}{r}`,
+      },
+    ],
     nextLessonSlug: "pinhole-stereo-triangulation",
     sketch: {
       type: "differential-drive",
@@ -102,6 +108,12 @@ def ddr_forward_kinematics(phidot_L: float, phidot_R: float, L: float = 0.5, r: 
     difficulty: "Medium",
     summary:
       "Project 3D camera-frame points onto a 720×540 sensor (f = 1160px, pixel pitch 6.9μm), compute Horizontal FOV, and triangulate 3D points from stereo disparity d = u_L − u_R.",
+    equations: [
+      {
+        label: "Pinhole Projection & Stereo Depth",
+        tex: String.raw`u = u_0 + f\frac{X}{Z}, \quad v = v_0 + f\frac{Y}{Z}, \quad Z = \frac{B \cdot f}{d}`,
+      },
+    ],
     nextLessonSlug: "sobel-conv2d-scratch",
     sketch: {
       type: "pinhole-stereo",

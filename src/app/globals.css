@@ -1,40 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Obsidian IDE Surface */
-  --bg-canvas: #0B0D0E;
-  --bg-surface: #121517;
-  --bg-hover: #181C1F;
-  --bg-elevated: #1D2226;
-  --border-subtle: #22272B;
-  --border-strong: #2E353B;
+  /* Light Engineering Blueprint Palette */
+  --bg-canvas: #F4F4F0;
+  --bg-workspace: #F8F9FB;
+  --bg-surface: #FFFFFF;
+  --bg-hover: #F1F5F9;
+  --bg-elevated: #FFFFFF;
+  --border-subtle: #E2E5EC;
+  --border-strong: #CBD5E1;
+  --border-cad: #E6E6DF;
 
-  --text-primary: #F3F4F6;
-  --text-secondary: #9CA3AF;
-  --text-muted: #6B7280;
+  --text-primary: #0F172A;
+  --text-indigo: #1E1B4B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
 
-  --accent-emerald: #10B981;
-  --accent-emerald-bright: #22C55E;
-  --accent-amber: #F59E0B;
-  --accent-rose: #EF4444;
-
-  /* Dual-Polarity Aerospace / CAD Blueprint Palette */
-  --blueprint-paper: #F4F4F0;
-  --blueprint-ink: #111827;
-  --blueprint-grid: #D6D6CE;
-  --blueprint-cobalt: #2563EB;
-
-  /* Flight-Deck Dark Telemetry Palette */
-  --flight-deck: #0D1321;
-  --flight-hud: #141C2E;
-  --flight-crimson: #EF4444;
-  --flight-amber: #F59E0B;
-  --flight-cyan: #06B6D4;
-  --flight-emerald: #10B981;
+  --accent-cobalt: #2563EB;
+  --accent-violet: #5B21B6;
+  --accent-emerald: #059669;
+  --accent-amber: #D97706;
+  --accent-rose: #DC2626;
 }
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
+  --color-workspace: var(--bg-workspace);
   --color-surface: var(--bg-surface);
   --color-hover: var(--bg-hover);
   --color-elevated: var(--bg-elevated);
@@ -45,19 +36,11 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
 
+  --color-cobalt-accent: var(--accent-cobalt);
+  --color-violet-accent: var(--accent-violet);
   --color-emerald-accent: var(--accent-emerald);
-  --color-emerald-bright: var(--accent-emerald-bright);
   --color-amber-accent: var(--accent-amber);
   --color-rose-accent: var(--accent-rose);
-
-  --color-blueprint-paper: var(--blueprint-paper);
-  --color-blueprint-ink: var(--blueprint-ink);
-  --color-blueprint-grid: var(--blueprint-grid);
-  --color-blueprint-cobalt: var(--blueprint-cobalt);
-
-  --color-flight-deck: var(--flight-deck);
-  --color-flight-hud: var(--flight-hud);
-  --color-flight-cyan: var(--flight-cyan);
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -78,7 +61,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom sleek dark scrollbar */
+/* Crisp light engineering scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -89,37 +72,29 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: #CBD5E1;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--border-strong);
+  background: #94A3B8;
 }
 
-/* Subtle engineering grid backgrounds */
+/* Subtle CAD hairline grid backgrounds */
 .bg-grid-subtle {
+  background-color: #F8FAFC;
   background-image:
-    linear-gradient(to right, rgba(34, 39, 43, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 39, 43, 0.35) 1px, transparent 1px);
+    linear-gradient(to right, rgba(226, 229, 236, 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 229, 236, 0.7) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .bg-cad-blueprint {
   background-color: #F4F4F0;
   background-image:
-    linear-gradient(to right, rgba(214, 214, 206, 0.7) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 214, 206, 0.7) 1px, transparent 1px),
-    linear-gradient(to right, rgba(214, 214, 206, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 214, 206, 0.35) 1px, transparent 1px);
+    linear-gradient(to right, rgba(230, 230, 223, 0.95) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 230, 223, 0.95) 1px, transparent 1px),
+    linear-gradient(to right, rgba(230, 230, 223, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 230, 223, 0.45) 1px, transparent 1px);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-}
-
-.bg-flight-hud {
-  background-color: #0D1321;
-  background-image:
-    radial-gradient(circle at 50% 45%, rgba(6, 182, 212, 0.08) 0%, transparent 55%),
-    linear-gradient(to right, rgba(20, 28, 46, 0.8) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 28, 46, 0.8) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
 }

@@ -24,7 +24,7 @@ export function ProblemVisualizer({
   onMethodChange,
 }: ProblemVisualizerProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const [stepIndex, setStepIndex] = useState(0); // 0..7 -> 01/08..08/08
+  const [stepIndex, setStepIndex] = useState(0);
   const [paramN, setParamN] = useState(10);
   const [paramK, setParamK] = useState(4);
   const [angleDeg, setAngleDeg] = useState(90);
@@ -35,26 +35,14 @@ export function ProblemVisualizer({
     setStepIndex(0);
   }, [problem.slug]);
 
-  // When Pyodide returns fresh output, jump to the final verification step
   useEffect(() => {
-    if (latestOutput) {
-      setStepIndex(totalSteps - 1);
-    }
+    if (latestOutput) setStepIndex(totalSteps - 1);
   }, [latestOutput, totalSteps]);
 
   const stepLabel = `${String(stepIndex + 1).padStart(2, "0")}/${String(
     totalSteps
   ).padStart(2, "0")}`;
 
-  const handleReplay = () => {
-    setStepIndex(0);
-  };
-
-  const handleNext = () => {
-    setStepIndex((prev) => (prev + 1) % totalSteps);
-  };
-
-  // Compute 3D projection for rotation-3d
   const rotationSvg = useMemo(() => {
     const t = (stepIndex + 1) / totalSteps;
     const rad = ((angleDeg * Math.PI) / 180) * t;
@@ -62,7 +50,6 @@ export function ProblemVisualizer({
     const cy = 95;
     const scale = 54;
 
-    // Simple isometric 3D -> 2D projection
     const project = (x: number, y: number, z: number) => ({
       px: cx + (x - y) * 0.866 * scale,
       py: cy + (x + y) * 0.35 * scale - z * scale,
@@ -72,23 +59,33 @@ export function ProblemVisualizer({
     const xAxis = project(1.15, 0, 0);
     const yAxis = project(0, 1.15, 0);
     const zAxis = project(0, 0, 1.15);
-
     const vIn = project(1, 0, 0);
-    const rx = latestOutput && stepIndex === totalSteps - 1 ? latestOutput[0] ?? Math.cos(rad) : Math.cos(rad);
-    const ry = latestOutput && stepIndex === totalSteps - 1 ? latestOutput[1] ?? Math.sin(rad) : Math.sin(rad);
-    const rz = latestOutput && stepIndex === totalSteps - 1 ? latestOutput[2] ?? 0 : 0;
+
+    const rx =
+      latestOutput && stepIndex === totalSteps - 1
+        ? latestOutput[0] ?? Math.cos(rad)
+        : Math.cos(rad);
+    const ry =
+      latestOutput && stepIndex === totalSteps - 1
+        ? latestOutput[1] ?? Math.sin(rad)
+        : Math.sin(rad);
+    const rz =
+      latestOutput && stepIndex === totalSteps - 1 ? latestOutput[2] ?? 0 : 0;
     const vOut = project(rx, ry, rz);
 
     return { origin, xAxis, yAxis, zAxis, vIn, vOut, rx, ry, rz };
   }, [angleDeg, latestOutput, stepIndex, totalSteps]);
 
-  // Compute Gaussian curves for kalman-1d
   const kalmanSvg = useMemo(() => {
     const gauss = (x: number, mu: number, sigma: number) =>
       Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
 
-    const postMu = latestOutput ? latestOutput[1] ?? 2.9 : 2.0 + 0.9 * ((stepIndex + 1) / totalSteps);
-    const postSigma = latestOutput ? Math.sqrt(Math.max(0.08, latestOutput[2] ?? 0.375)) : Math.max(0.45, 1.2 - 0.08 * stepIndex);
+    const postMu = latestOutput
+      ? latestOutput[1] ?? 2.9
+      : 2.0 + 0.9 * ((stepIndex + 1) / totalSteps);
+    const postSigma = latestOutput
+      ? Math.sqrt(Math.max(0.08, latestOutput[2] ?? 0.375))
+      : Math.max(0.45, 1.2 - 0.08 * stepIndex);
 
     const buildPath = (mu: number, sigma: number) => {
       const pts: string[] = [];
@@ -111,27 +108,26 @@ export function ProblemVisualizer({
   }, [latestOutput, stepIndex, totalSteps]);
 
   return (
-    <div className="border-t border-[#22272B] bg-[#0B0D0E]">
-      {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22272B] bg-[#121517] px-4 py-2">
+    <div className="border-t border-[#E2E5EC] bg-[#FFFFFF]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E5EC] bg-[#F8F9FB] px-4 py-2">
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F4F6] hover:text-[#22C55E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-[#2563EB] transition-colors cursor-pointer"
         >
           <span>Visualization</span>
           {collapsed ? (
-            <ChevronUp className="h-3.5 w-3.5 text-[#9CA3AF]" />
+            <ChevronUp className="h-3.5 w-3.5 text-[#64748B]" />
           ) : (
-            <ChevronDown className="h-3.5 w-3.5 text-[#9CA3AF]" />
+            <ChevronDown className="h-3.5 w-3.5 text-[#64748B]" />
           )}
         </button>
 
         {!collapsed && (
           <div className="flex flex-wrap items-center gap-2.5">
-            {problem.vizType === "rotation-3d" && (
+            {problem.vizType === "rotation-3d" ? (
               <>
-                <label className="flex items-center gap-1.5 font-mono text-[11px] text-[#9CA3AF]">
+                <label className="flex items-center gap-1.5 font-mono text-[11px] text-[#475569]">
                   <span>θ={angleDeg}°</span>
                   <input
                     type="range"
@@ -140,11 +136,11 @@ export function ProblemVisualizer({
                     step={15}
                     value={angleDeg}
                     onChange={(e) => setAngleDeg(Number(e.target.value))}
-                    className="h-1 w-16 accent-[#10B981] cursor-pointer"
+                    className="h-1 w-16 accent-[#2563EB] cursor-pointer"
                   />
                 </label>
 
-                <div className="flex items-center rounded-md border border-[#22272B] bg-[#0B0D0E] p-0.5 font-mono text-[10px]">
+                <div className="flex items-center rounded-md border border-[#E2E5EC] bg-[#FFFFFF] p-0.5 font-mono text-[10px]">
                   {(["euler", "quat"] as const).map((m) => (
                     <button
                       key={m}
@@ -152,8 +148,8 @@ export function ProblemVisualizer({
                       onClick={() => onMethodChange(m)}
                       className={`rounded px-2 py-0.5 capitalize transition-colors cursor-pointer ${
                         activeMethod === m
-                          ? "bg-[#181C1F] text-[#10B981]"
-                          : "text-[#6B7280] hover:text-[#F3F4F6]"
+                          ? "bg-[#EFF6FF] font-semibold text-[#2563EB]"
+                          : "text-[#64748B] hover:text-[#0F172A]"
                       }`}
                     >
                       {m === "euler" ? "Euler" : "Quat"}
@@ -161,10 +157,8 @@ export function ProblemVisualizer({
                   ))}
                 </div>
               </>
-            )}
-
-            {problem.vizType !== "rotation-3d" && (
-              <div className="flex items-center gap-2.5 font-mono text-[11px] text-[#9CA3AF]">
+            ) : (
+              <div className="flex items-center gap-2.5 font-mono text-[11px] text-[#475569]">
                 <label className="flex items-center gap-1.5">
                   <span>N={paramN}</span>
                   <input
@@ -173,7 +167,7 @@ export function ProblemVisualizer({
                     max={16}
                     value={paramN}
                     onChange={(e) => setParamN(Number(e.target.value))}
-                    className="h-1 w-14 accent-[#10B981] cursor-pointer"
+                    className="h-1 w-14 accent-[#2563EB] cursor-pointer"
                   />
                 </label>
                 <label className="flex items-center gap-1.5">
@@ -184,7 +178,7 @@ export function ProblemVisualizer({
                     max={8}
                     value={paramK}
                     onChange={(e) => setParamK(Number(e.target.value))}
-                    className="h-1 w-14 accent-[#10B981] cursor-pointer"
+                    className="h-1 w-14 accent-[#2563EB] cursor-pointer"
                   />
                 </label>
               </div>
@@ -193,16 +187,16 @@ export function ProblemVisualizer({
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={handleReplay}
-                className="inline-flex items-center gap-1 rounded border border-[#22272B] bg-[#0B0D0E] px-2 py-1 font-mono text-[10px] text-[#9CA3AF] hover:border-[#2E353B] hover:text-[#F3F4F6] cursor-pointer"
+                onClick={() => setStepIndex(0)}
+                className="inline-flex items-center gap-1 rounded border border-[#E2E5EC] bg-[#FFFFFF] px-2 py-1 font-mono text-[10px] text-[#475569] hover:text-[#0F172A] cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" />
                 Replay
               </button>
               <button
                 type="button"
-                onClick={handleNext}
-                className="inline-flex items-center gap-1 rounded border border-[#22272B] bg-[#0B0D0E] px-2 py-1 font-mono text-[10px] text-[#F3F4F6] hover:border-[#10B981]/40 hover:text-[#22C55E] cursor-pointer"
+                onClick={() => setStepIndex((prev) => (prev + 1) % totalSteps)}
+                className="inline-flex items-center gap-1 rounded border border-[#E2E5EC] bg-[#FFFFFF] px-2 py-1 font-mono text-[10px] font-medium text-[#2563EB] hover:border-[#2563EB] cursor-pointer"
               >
                 Next
                 <SkipForward className="h-3 w-3" />
@@ -212,68 +206,22 @@ export function ProblemVisualizer({
         )}
       </div>
 
-      {/* Collapsible Canvas + Scrubber */}
       {!collapsed && (
         <div className="space-y-2.5 p-3.5">
-          <div className="relative overflow-hidden rounded-lg border border-[#22272B] bg-[#121517] bg-grid-subtle">
+          <div className="relative overflow-hidden rounded-lg border border-[#E2E5EC] bg-[#F8FAFC] bg-grid-subtle">
             {problem.vizType === "rotation-3d" && (
               <svg viewBox="0 0 340 165" className="h-40 w-full">
-                {/* World Axes */}
-                <line
-                  x1={rotationSvg.origin.px}
-                  y1={rotationSvg.origin.py}
-                  x2={rotationSvg.xAxis.px}
-                  y2={rotationSvg.xAxis.py}
-                  stroke="#EF4444"
-                  strokeOpacity="0.6"
-                  strokeWidth="1.25"
-                />
-                <line
-                  x1={rotationSvg.origin.px}
-                  y1={rotationSvg.origin.py}
-                  x2={rotationSvg.yAxis.px}
-                  y2={rotationSvg.yAxis.py}
-                  stroke="#10B981"
-                  strokeOpacity="0.6"
-                  strokeWidth="1.25"
-                />
-                <line
-                  x1={rotationSvg.origin.px}
-                  y1={rotationSvg.origin.py}
-                  x2={rotationSvg.zAxis.px}
-                  y2={rotationSvg.zAxis.py}
-                  stroke="#3B82F6"
-                  strokeOpacity="0.7"
-                  strokeWidth="1.25"
-                />
-
-                {/* Input Vector v */}
-                <line
-                  x1={rotationSvg.origin.px}
-                  y1={rotationSvg.origin.py}
-                  x2={rotationSvg.vIn.px}
-                  y2={rotationSvg.vIn.py}
-                  stroke="#9CA3AF"
-                  strokeDasharray="3 3"
-                  strokeWidth="1.5"
-                />
-                <circle cx={rotationSvg.vIn.px} cy={rotationSvg.vIn.py} r="3" fill="#9CA3AF" />
-
-                {/* Rotated Vector v_rot */}
-                <line
-                  x1={rotationSvg.origin.px}
-                  y1={rotationSvg.origin.py}
-                  x2={rotationSvg.vOut.px}
-                  y2={rotationSvg.vOut.py}
-                  stroke="#22C55E"
-                  strokeWidth="2.2"
-                />
-                <circle cx={rotationSvg.vOut.px} cy={rotationSvg.vOut.py} r="4" fill="#22C55E" />
-
-                <text x="12" y="20" fill="#9CA3AF" fontSize="10" fontFamily="monospace">
+                <line x1={rotationSvg.origin.px} y1={rotationSvg.origin.py} x2={rotationSvg.xAxis.px} y2={rotationSvg.xAxis.py} stroke="#DC2626" strokeOpacity="0.65" strokeWidth="1.25" />
+                <line x1={rotationSvg.origin.px} y1={rotationSvg.origin.py} x2={rotationSvg.yAxis.px} y2={rotationSvg.yAxis.py} stroke="#059669" strokeOpacity="0.65" strokeWidth="1.25" />
+                <line x1={rotationSvg.origin.px} y1={rotationSvg.origin.py} x2={rotationSvg.zAxis.px} y2={rotationSvg.zAxis.py} stroke="#2563EB" strokeOpacity="0.7" strokeWidth="1.25" />
+                <line x1={rotationSvg.origin.px} y1={rotationSvg.origin.py} x2={rotationSvg.vIn.px} y2={rotationSvg.vIn.py} stroke="#64748B" strokeDasharray="3 3" strokeWidth="1.5" />
+                <circle cx={rotationSvg.vIn.px} cy={rotationSvg.vIn.py} r="3" fill="#64748B" />
+                <line x1={rotationSvg.origin.px} y1={rotationSvg.origin.py} x2={rotationSvg.vOut.px} y2={rotationSvg.vOut.py} stroke="#2563EB" strokeWidth="2.2" />
+                <circle cx={rotationSvg.vOut.px} cy={rotationSvg.vOut.py} r="4" fill="#2563EB" />
+                <text x="12" y="20" fill="#0F172A" fontSize="10" fontFamily="monospace">
                   {`v_rot = [${rotationSvg.rx.toFixed(2)}, ${rotationSvg.ry.toFixed(2)}, ${rotationSvg.rz.toFixed(2)}]`}
                 </text>
-                <text x="12" y="34" fill="#10B981" fontSize="10" fontFamily="monospace">
+                <text x="12" y="34" fill="#2563EB" fontSize="10" fontFamily="monospace">
                   {`mode=${activeMethod}`}
                 </text>
               </svg>
@@ -281,14 +229,14 @@ export function ProblemVisualizer({
 
             {problem.vizType === "kalman-1d" && (
               <svg viewBox="0 0 340 165" className="h-40 w-full">
-                <line x1="20" y1="136" x2="320" y2="136" stroke="#2E353B" strokeWidth="1" />
-                <path d={kalmanSvg.priorPath} fill="none" stroke="#9CA3AF" strokeWidth="1.4" strokeDasharray="3 3" />
-                <path d={kalmanSvg.measPath} fill="none" stroke="#F59E0B" strokeWidth="1.4" />
-                <path d={kalmanSvg.postPath} fill="none" stroke="#10B981" strokeWidth="2.2" />
-                <text x="14" y="20" fill="#9CA3AF" fontSize="10" fontFamily="monospace">
+                <line x1="20" y1="136" x2="320" y2="136" stroke="#CBD5E1" strokeWidth="1" />
+                <path d={kalmanSvg.priorPath} fill="none" stroke="#64748B" strokeWidth="1.4" strokeDasharray="3 3" />
+                <path d={kalmanSvg.measPath} fill="none" stroke="#D97706" strokeWidth="1.4" />
+                <path d={kalmanSvg.postPath} fill="none" stroke="#059669" strokeWidth="2.2" />
+                <text x="14" y="20" fill="#475569" fontSize="10" fontFamily="monospace">
                   Prior (dashed) • Meas (amber) • Post (emerald)
                 </text>
-                <text x="14" y="34" fill="#22C55E" fontSize="10" fontFamily="monospace">
+                <text x="14" y="34" fill="#059669" fontSize="10" fontFamily="monospace">
                   {`x_post = ${kalmanSvg.postMu.toFixed(3)}`}
                 </text>
               </svg>
@@ -312,17 +260,16 @@ export function ProblemVisualizer({
                         rx="3"
                         fill={
                           isStart
-                            ? "#10B981"
+                            ? "#2563EB"
                             : isGoal
-                              ? "#22C55E"
+                              ? "#059669"
                               : isObs
-                                ? "#EF4444"
+                                ? "#FECACA"
                                 : isFrontier
-                                  ? "#10B981"
-                                  : "#0B0D0E"
+                                  ? "#DBEAFE"
+                                  : "#FFFFFF"
                         }
-                        fillOpacity={isObs ? 0.35 : isFrontier ? 0.2 : 1}
-                        stroke="#22272B"
+                        stroke="#CBD5E1"
                         strokeWidth="1"
                       />
                     );
@@ -332,7 +279,6 @@ export function ProblemVisualizer({
             )}
           </div>
 
-          {/* Bottom Scrubber & Caption */}
           <div className="flex items-center gap-3">
             <StepCounter value={stepLabel} />
             <input
@@ -342,10 +288,10 @@ export function ProblemVisualizer({
               value={stepIndex}
               onChange={(e) => setStepIndex(Number(e.target.value))}
               aria-label="Visualization step scrubber"
-              className="h-1 flex-1 accent-[#10B981] cursor-pointer"
+              className="h-1 flex-1 accent-[#2563EB] cursor-pointer"
             />
           </div>
-          <p className="font-mono text-[11px] text-[#9CA3AF]">
+          <p className="font-mono text-[11px] text-[#475569]">
             {problem.vizSteps[stepIndex]?.caption}
           </p>
         </div>

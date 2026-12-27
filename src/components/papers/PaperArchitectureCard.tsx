@@ -8,34 +8,34 @@ const ROLE_STYLES: Record<
   { border: string; bg: string; dot: string; text: string }
 > = {
   Vision: {
-    border: "border-[#38BDF8]/40",
-    bg: "bg-[#38BDF8]/10",
-    dot: "bg-[#38BDF8]",
-    text: "text-[#38BDF8]",
+    border: "border-[#BFDBFE]",
+    bg: "bg-[#EFF6FF]",
+    dot: "bg-[#2563EB]",
+    text: "text-[#2563EB]",
   },
   Conditioning: {
-    border: "border-[#F59E0B]/40",
-    bg: "bg-[#F59E0B]/10",
-    dot: "bg-[#F59E0B]",
-    text: "text-[#F59E0B]",
+    border: "border-[#FDE68A]",
+    bg: "bg-[#FEF3C7]",
+    dot: "bg-[#D97706]",
+    text: "text-[#B45309]",
   },
   "U-Net": {
-    border: "border-[#A78BFA]/40",
-    bg: "bg-[#A78BFA]/10",
-    dot: "bg-[#A78BFA]",
-    text: "text-[#A78BFA]",
+    border: "border-[#DDD6FE]",
+    bg: "bg-[#F5F3FF]",
+    dot: "bg-[#5B21B6]",
+    text: "text-[#5B21B6]",
   },
   Scheduler: {
-    border: "border-[#EF4444]/40",
-    bg: "bg-[#EF4444]/10",
-    dot: "bg-[#EF4444]",
-    text: "text-[#EF4444]",
+    border: "border-[#FECACA]",
+    bg: "bg-[#FEF2F2]",
+    dot: "bg-[#DC2626]",
+    text: "text-[#DC2626]",
   },
   "Action Output": {
-    border: "border-[#10B981]/45",
-    bg: "bg-[#10B981]/10",
-    dot: "bg-[#10B981]",
-    text: "text-[#22C55E]",
+    border: "border-[#A7F3D0]",
+    bg: "bg-[#ECFDF5]",
+    dot: "bg-[#059669]",
+    text: "text-[#059669]",
   },
 };
 
@@ -58,25 +58,22 @@ export function PaperArchitectureCard({
   highlightedSteps,
   onHighlightSteps,
 }: PaperArchitectureCardProps) {
-  // Reverse so data flows bottom-to-top visually:
-  // Top: Action Horizon Sequence, Bottom: RGB Image + Proprioception
   const topToBottomBlocks = [...paper.archBlocks].reverse();
 
   return (
-    <div className="rounded-xl border border-[#22272B] bg-[#121517] p-4 space-y-4">
-      <div className="flex items-center justify-between gap-2 border-b border-[#22272B] pb-3">
+    <div className="rounded-xl border border-[#E2E5EC] bg-[#FFFFFF] p-4 shadow-xs space-y-4">
+      <div className="flex items-center justify-between gap-2 border-b border-[#E2E5EC] pb-3">
         <div>
-          <h2 className="text-xs font-semibold text-[#F3F4F6]">
+          <h2 className="font-display text-xs font-semibold text-[#0F172A]">
             {paper.shortTitle} — Architecture
           </h2>
-          <p className="font-mono text-[10px] text-[#6B7280]">
+          <p className="font-mono text-[10px] text-[#64748B]">
             Data flow bottom-to-top • Hover block to highlight step
           </p>
         </div>
       </div>
 
-      {/* Bottom-to-Top SVG/Interactive Block Diagram */}
-      <div className="rounded-lg border border-[#22272B] bg-[#0B0D0E] bg-grid-subtle p-3.5">
+      <div className="rounded-lg border border-[#E2E5EC] bg-[#F8FAFC] bg-grid-subtle p-3.5">
         <div className="flex flex-col items-center">
           {topToBottomBlocks.map((block, idx) => {
             const style = ROLE_STYLES[block.role];
@@ -93,33 +90,30 @@ export function PaperArchitectureCard({
                   onClick={() => onHighlightSteps(block.linkedSteps)}
                   className={`w-full rounded-lg border px-3 py-2.5 text-left transition-all duration-150 cursor-pointer ${
                     isActive
-                      ? `${style.border} ${style.bg} shadow-[0_0_18px_-6px_rgba(16,185,129,0.45)]`
-                      : "border-[#22272B] bg-[#121517] hover:border-[#2E353B] hover:bg-[#181C1F]"
+                      ? `${style.border} ${style.bg} shadow-xs`
+                      : "border-[#E2E5EC] bg-[#FFFFFF] hover:border-[#2563EB]/40"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`}
-                      />
-                      <span className="truncate text-xs font-semibold text-[#F3F4F6]">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} />
+                      <span className="truncate text-xs font-semibold text-[#0F172A]">
                         {block.label}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] text-[#9CA3AF]">
+                    <span className="shrink-0 font-mono text-[10px] font-medium text-[#475569]">
                       {block.linkedSteps.map((s) => `S${s}`).join(", ")}
                     </span>
                   </div>
-                  <div className="mt-0.5 pl-4 font-mono text-[10px] text-[#6B7280]">
+                  <div className="mt-0.5 pl-4 font-mono text-[10px] text-[#64748B]">
                     {block.sublabel}
                   </div>
                 </button>
 
-                {/* Upward SVG Flow Arrow */}
                 {idx < topToBottomBlocks.length - 1 && (
                   <svg
                     viewBox="0 0 24 20"
-                    className="h-5 w-6 text-[#2E353B]"
+                    className="h-5 w-6 text-[#94A3B8]"
                     fill="none"
                     aria-hidden="true"
                   >
@@ -138,7 +132,6 @@ export function PaperArchitectureCard({
         </div>
       </div>
 
-      {/* Color-Coded Legend Pills */}
       <div className="flex flex-wrap gap-1.5">
         {LEGEND_ROLES.map((role) => {
           const style = ROLE_STYLES[role];

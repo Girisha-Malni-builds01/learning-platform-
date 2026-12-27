@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, Search, Terminal, Flame, LogOut } from "lucide-react";
+import { Menu, Search, Terminal, LogOut } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { Sidebar } from "./Sidebar";
 import {
@@ -11,14 +11,12 @@ import {
   signInWithOAuthProvider,
   signOutSupabase,
 } from "@/lib/supabase";
-import { loadProgress } from "@/lib/progress";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
-  const [streakDays, setStreakDays] = useState(7);
 
   useEffect(() => {
     try {
@@ -27,7 +25,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore storage errors
     }
-    setStreakDays(loadProgress().streakDays);
   }, []);
 
   useEffect(() => {
@@ -105,7 +102,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     : "IY";
 
   return (
-    <div className="flex min-h-screen bg-[#0B0D0E] text-[#F3F4F6]">
+    <div className="flex min-h-screen bg-[#F4F4F0] text-[#0F172A]">
       <Sidebar
         collapsed={collapsed}
         onToggleCollapse={toggleCollapse}
@@ -115,21 +112,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top utility bar */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#22272B] bg-[#0B0D0E]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E2E5EC] bg-[#FFFFFF]/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#22272B] bg-[#121517] text-[#9CA3AF] hover:bg-[#181C1F] hover:text-[#F3F4F6] lg:hidden cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E5EC] bg-[#F8F9FB] text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A] lg:hidden cursor-pointer"
             >
               <Menu className="h-4 w-4" />
             </button>
 
-            <div className="hidden items-center gap-2 rounded-lg border border-[#22272B] bg-[#121517] px-3 py-1.5 text-xs text-[#6B7280] sm:flex md:w-72">
-              <Search className="h-3.5 w-3.5 text-[#6B7280]" />
-              <span>Search tracks, problems, ROS 2...</span>
-              <kbd className="ml-auto rounded border border-[#22272B] bg-[#0B0D0E] px-1.5 py-0.5 font-mono text-[10px] text-[#9CA3AF]">
+            <div className="hidden items-center gap-2 rounded-lg border border-[#E2E5EC] bg-[#F8F9FB] px-3 py-1.5 text-xs text-[#64748B] sm:flex md:w-72">
+              <Search className="h-3.5 w-3.5 text-[#64748B]" />
+              <span>Search projects, primers, ROS 2...</span>
+              <kbd className="ml-auto rounded border border-[#E2E5EC] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[10px] text-[#475569]">
                 ⌘K
               </kbd>
             </div>
@@ -137,19 +134,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/daily-problem"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#22272B] bg-[#121517] px-2.5 py-1.5 font-mono text-xs text-[#9CA3AF] transition-colors hover:border-[#2E353B] hover:bg-[#181C1F] hover:text-[#F3F4F6]"
-            >
-              <Flame className="h-3.5 w-3.5 text-[#10B981]" />
-              <span className="tabular-nums text-[#F3F4F6]">{streakDays}d</span>
-              <span className="hidden sm:inline">streak</span>
-            </Link>
-
-            <Link
               href="/labs"
-              className="hidden items-center gap-1.5 rounded-lg border border-[#22272B] bg-[#121517] px-2.5 py-1.5 font-mono text-xs text-[#9CA3AF] transition-colors hover:border-[#2E353B] hover:bg-[#181C1F] hover:text-[#F3F4F6] md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-[#E2E5EC] bg-[#F8F9FB] px-2.5 py-1.5 font-mono text-xs text-[#475569] transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F5F9] hover:text-[#0F172A] md:inline-flex"
             >
-              <Terminal className="h-3.5 w-3.5 text-[#10B981]" />
+              <Terminal className="h-3.5 w-3.5 text-[#2563EB]" />
               <span>ROS 2 Jazzy</span>
             </Link>
 
@@ -157,7 +145,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-2">
                 <div
                   title={user.email ?? "Signed in"}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#10B981]/40 bg-[#121517] font-mono text-xs font-semibold text-[#10B981]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#BFDBFE] bg-[#EFF6FF] font-mono text-xs font-semibold text-[#2563EB]"
                 >
                   {userInitials}
                 </div>
@@ -165,7 +153,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => void signOutSupabase()}
                   title="Sign out"
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#22272B] bg-[#121517] px-2.5 text-xs text-[#9CA3AF] hover:bg-[#181C1F] hover:text-[#F3F4F6] cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E2E5EC] bg-[#FFFFFF] px-2.5 text-xs text-[#475569] hover:bg-[#F8F9FB] hover:text-[#0F172A] cursor-pointer"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
@@ -175,14 +163,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => void handleOAuth("github")}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#22272B] bg-[#121517] px-2.5 text-xs font-medium text-[#F3F4F6] transition-colors hover:border-[#2E353B] hover:bg-[#181C1F] cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E2E5EC] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#0F172A] shadow-xs transition-colors hover:border-[#CBD5E1] hover:bg-[#F8F9FB] cursor-pointer"
                 >
                   <span>GitHub</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleOAuth("google")}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#22272B] bg-[#121517] px-2.5 text-xs font-medium text-[#F3F4F6] transition-colors hover:border-[#2E353B] hover:bg-[#181C1F] cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E2E5EC] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#0F172A] shadow-xs transition-colors hover:border-[#CBD5E1] hover:bg-[#F8F9FB] cursor-pointer"
                 >
                   <span>Google</span>
                 </button>
@@ -192,7 +180,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {authNotice && (
-          <div className="border-b border-[#F59E0B]/30 bg-[#F59E0B]/10 px-4 py-2 font-mono text-xs text-[#F59E0B] sm:px-6 lg:px-8">
+          <div className="border-b border-[#F59E0B]/30 bg-[#FEF3C7] px-4 py-2 font-mono text-xs text-[#92400E] sm:px-6 lg:px-8">
             {authNotice}
           </div>
         )}

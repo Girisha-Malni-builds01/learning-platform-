@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -50,14 +51,13 @@ export function GuidedProjectView({ project }: { project: GuidedProject }) {
 
   return (
     <div className="space-y-8">
-      {/* 1. Header & Progress Bar */}
-      <div className="space-y-4 border-b border-[#22272B] pb-6">
-        <div className="flex items-center gap-1.5 font-mono text-xs text-[#9CA3AF]">
-          <Link href="/projects" className="hover:text-[#F3F4F6] transition-colors">
+      <div className="space-y-4 border-b border-[#E2E5EC] pb-6">
+        <div className="flex items-center gap-1.5 font-mono text-xs text-[#64748B]">
+          <Link href="/projects" className="hover:text-[#0F172A] transition-colors">
             Projects
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-[#6B7280]" />
-          <span className="text-[#10B981]">{project.slug}</span>
+          <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" />
+          <span className="font-semibold text-[#2563EB]">{project.slug}</span>
         </div>
 
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -68,18 +68,18 @@ export function GuidedProjectView({ project }: { project: GuidedProject }) {
                 <MonoTag key={tech}>{tech}</MonoTag>
               ))}
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#F3F4F6] sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
               {project.title}
             </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-[#9CA3AF]">
+            <p className="max-w-3xl text-sm leading-relaxed text-[#475569]">
               {project.subtitle}
             </p>
           </div>
 
-          <div className="w-full shrink-0 rounded-xl border border-[#22272B] bg-[#121517] p-3.5 lg:w-72">
+          <div className="w-full shrink-0 rounded-xl border border-[#E2E5EC] bg-[#FFFFFF] p-3.5 shadow-xs lg:w-72">
             <div className="mb-2 flex items-center justify-between text-xs">
-              <span className="font-medium text-[#9CA3AF]">Project Progress</span>
-              <span className="font-mono font-semibold tabular-nums text-[#F3F4F6]">
+              <span className="font-medium text-[#475569]">Project Progress</span>
+              <span className="font-mono font-semibold tabular-nums text-[#0F172A]">
                 {doneCount} of {totalCount} done
               </span>
             </div>
@@ -88,127 +88,126 @@ export function GuidedProjectView({ project }: { project: GuidedProject }) {
         </div>
       </div>
 
-      {/* Main 2-Column Layout */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* 2. Left Column — Sequential Module Checklist */}
         <div className="space-y-3 lg:col-span-7">
           <div className="flex items-center justify-between pb-1">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#475569]">
               Sequential Modules
             </h2>
-            <span className="font-mono text-[11px] text-[#6B7280]">
-              Click any step to open IDE
+            <span className="font-mono text-[11px] text-[#64748B]">
+              Click any step to open workspace
             </span>
           </div>
 
           <div className="space-y-2.5">
-            {project.steps.map((step) => {
+            {project.steps.map((step, idx) => {
               const isDone = completedSteps.includes(step.number);
               const href = step.lessonSlug
-                ? `/lessons/${step.lessonSlug}`
+                ? `/projects/${project.slug}/step/${step.lessonSlug}`
                 : `/problems/${step.problemSlug}?project=${project.slug}&step=${step.number}`;
 
               return (
-                <Link
+                <motion.div
                   key={step.number}
-                  href={href}
-                  className={`group flex items-center justify-between gap-4 rounded-xl border p-4 transition-all duration-150 ${
-                    isDone
-                      ? "border-[#10B981]/30 bg-[#121517] hover:bg-[#181C1F]"
-                      : "border-[#22272B] bg-[#121517] hover:border-[#2E353B] hover:bg-[#181C1F]"
-                  }`}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.25, delay: idx * 0.04 }}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    {/* Numbered Badge (Emerald Green when passed) */}
-                    <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-colors ${
-                        isDone
-                          ? "border-[#10B981] bg-[#10B981] text-[#052e1e]"
-                          : "border-[#22272B] bg-[#0B0D0E] text-[#9CA3AF] group-hover:border-[#2E353B] group-hover:text-[#F3F4F6]"
-                      }`}
-                    >
-                      {isDone ? <Check className="h-4 w-4 stroke-[2.5]" /> : step.number}
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate text-sm font-semibold text-[#F3F4F6] group-hover:text-[#22C55E] transition-colors">
-                          {step.title}
-                        </span>
+                  <Link
+                    href={href}
+                    className={`group flex items-center justify-between gap-4 rounded-xl border p-4 shadow-xs transition-all duration-150 ${
+                      isDone
+                        ? "border-[#A7F3D0] bg-[#ECFDF5]/60 hover:bg-[#ECFDF5]"
+                        : "border-[#E2E5EC] bg-[#FFFFFF] hover:border-[#2563EB]/50 hover:bg-[#F8FAFC]"
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-colors ${
+                          isDone
+                            ? "border-[#059669] bg-[#059669] text-white"
+                            : "border-[#E2E5EC] bg-[#F8F9FB] text-[#475569] group-hover:border-[#2563EB] group-hover:text-[#2563EB]"
+                        }`}
+                      >
+                        {isDone ? <Check className="h-4 w-4 stroke-[2.5]" /> : step.number}
                       </div>
-                      <p className="truncate text-xs text-[#9CA3AF]">
-                        {step.subtitle}
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="flex shrink-0 items-center gap-3">
-                    <span className="hidden items-center gap-1 font-mono text-[11px] text-[#6B7280] sm:inline-flex">
-                      <Clock className="h-3 w-3" />
-                      {step.estimatedMinutes}m
-                    </span>
-                    <DifficultyBadge difficulty={step.difficulty} />
-                    <ArrowRight className="h-4 w-4 text-[#6B7280] transition-transform group-hover:translate-x-0.5 group-hover:text-[#10B981]" />
-                  </div>
-                </Link>
+                      <div className="min-w-0">
+                        <div className="truncate font-display text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                          {step.title}
+                        </div>
+                        <p className="truncate text-xs text-[#475569]">
+                          {step.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-3">
+                      <span className="hidden items-center gap-1 font-mono text-[11px] text-[#64748B] sm:inline-flex">
+                        <Clock className="h-3 w-3" />
+                        {step.estimatedMinutes}m
+                      </span>
+                      <DifficultyBadge difficulty={step.difficulty} />
+                      <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
+                    </div>
+                  </Link>
+                </motion.div>
               );
             })}
 
-            {/* Final Capstone Assembly Card */}
             <Link
               href={`/problems/amcl-full-loop?project=${project.slug}&step=07`}
-              className="group flex items-center justify-between gap-4 rounded-xl border border-[#10B981]/30 bg-[#121517] bg-grid-subtle p-4 transition-all duration-150 hover:border-[#10B981]/60 hover:bg-[#181C1F]"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 shadow-xs transition-all duration-150 hover:border-[#2563EB]"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]">
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#BFDBFE] bg-[#FFFFFF] text-[#2563EB]">
                   <Terminal className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-[#F3F4F6] group-hover:text-[#22C55E] transition-colors">
+                    <span className="font-display text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB]">
                       Capstone Assembly
                     </span>
-                    <span className="rounded border border-[#10B981]/30 bg-[#10B981]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#10B981]">
+                    <span className="rounded border border-[#BFDBFE] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#2563EB]">
                       FINAL NODE
                     </span>
                   </div>
-                  <p className="truncate text-xs text-[#9CA3AF]">
-                    Integrate odometry, likelihood field, and KLD resampling into an end-to-end ROS 2 localization node
+                  <p className="truncate text-xs text-[#475569]">
+                    Integrate all modules into an end-to-end ROS 2 localization &amp; control node
                   </p>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#10B981] transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#2563EB] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
 
-        {/* 3. Right Column — Live Interactive Preview & Pipeline Card */}
         <div className="space-y-4 lg:col-span-5">
           <AmclPreviewWidget />
 
-          {/* Middle Pipeline Flow Diagram */}
-          <div className="rounded-xl border border-[#22272B] bg-[#121517] p-4 space-y-3">
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
-              Localization Pipeline
+          <div className="rounded-xl border border-[#E2E5EC] bg-[#FFFFFF] p-4 shadow-xs space-y-3">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+              Execution Pipeline
             </div>
 
             <div className="space-y-2">
               {project.pipelineNodes.map((node, idx) => (
                 <React.Fragment key={node}>
-                  <div className="flex items-center justify-between rounded-lg border border-[#22272B] bg-[#0B0D0E] px-3.5 py-2.5">
+                  <div className="flex items-center justify-between rounded-lg border border-[#E2E5EC] bg-[#F8F9FB] px-3.5 py-2.5">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[11px] text-[#10B981]">
+                      <span className="font-mono text-[11px] font-semibold text-[#2563EB]">
                         0{idx + 1}
                       </span>
-                      <span className="font-mono text-xs text-[#F3F4F6]">
+                      <span className="font-mono text-xs text-[#0F172A]">
                         {node}
                       </span>
                     </div>
-                    <span className="h-2 w-2 rounded-full bg-[#10B981]/60" />
+                    <span className="h-2 w-2 rounded-full bg-[#059669]" />
                   </div>
                   {idx < project.pipelineNodes.length - 1 && (
                     <div className="flex justify-center">
-                      <div className="h-3 w-px bg-[#2E353B]" />
+                      <div className="h-3 w-px bg-[#CBD5E1]" />
                     </div>
                   )}
                 </React.Fragment>
@@ -216,11 +215,10 @@ export function GuidedProjectView({ project }: { project: GuidedProject }) {
             </div>
           </div>
 
-          {/* Bottom Full-Width Emerald CTA Button */}
           <Link
             href={
               nextStep.lessonSlug
-                ? `/lessons/${nextStep.lessonSlug}`
+                ? `/projects/${project.slug}/step/${nextStep.lessonSlug}`
                 : `/problems/${nextStep.problemSlug}?project=${project.slug}&step=${nextStep.number}`
             }
             className="block"

@@ -106,6 +106,7 @@ export interface LessonModule {
   track: string;
   difficulty: Difficulty;
   summary: string;
+  equations?: { label: string; tex: string }[];
   nextLessonSlug?: string;
   sketch: TechnicalSketchSpec;
   simulation: ConceptSimulationSpec;

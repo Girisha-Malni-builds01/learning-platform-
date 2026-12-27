@@ -9,6 +9,12 @@ export const PROJECT_1_LESSONS: LessonModule[] = [
     difficulty: "Easy",
     summary:
       "Model continuous planar pose uncertainty in a 100m × 50m facility (D = [0, 100] × [0, 50]), compare finite-element grid resolution (1m vs 10cm) against N = 500 Monte Carlo particles, and evaluate bivariate Gaussian densities from scratch.",
+    equations: [
+      {
+        label: "Multivariate Gaussian PDF",
+        tex: String.raw`\mathcal{N}(x; \mu, \Sigma) = \frac{1}{\sqrt{|2\pi\Sigma|}} \exp\left(-\frac{1}{2}(x - \mu)^T \Sigma^{-1} (x - \mu)\right)`,
+      },
+    ],
     nextLessonSlug: "omni-drive-kinematics",
     sketch: {
       type: "ekf-covariance",
@@ -161,6 +167,12 @@ def evaluate_multivariate_gaussian(points: np.ndarray, mean: np.ndarray, cov: np
     difficulty: "Medium",
     summary:
       "Decompose desired planar chassis velocity (v_x, v_y) into orthogonal steering (u_∥) and free-rolling (u_⊥) directions for a 3-wheel omnidirectional robot (R = 0.50m, r = 0.20m) at θ_i = i · 2π/3.",
+    equations: [
+      {
+        label: "3-Wheel Omni-Drive Jacobian",
+        tex: String.raw`\begin{bmatrix} \omega_1 \\ \omega_2 \\ \omega_3 \end{bmatrix} = \frac{1}{r} \begin{bmatrix} -\sin\theta_1 & \cos\theta_1 \\ -\sin\theta_2 & \cos\theta_2 \\ -\sin\theta_3 & \cos\theta_3 \end{bmatrix} \begin{bmatrix} v_x \\ v_y \end{bmatrix}`,
+      },
+    ],
     nextLessonSlug: "sensor-likelihood-rfid",
     sketch: {
       type: "omni-drive",
@@ -380,6 +392,16 @@ def rfid_range_likelihood(
     difficulty: "Hard",
     summary:
       "Implement the two-phase Bayes filter loop (prediction with σ_motion = 2.0m + measurement update) and compare against a 500-particle MCL filter with weighted resampling along a 14-step aisle trajectory.",
+    equations: [
+      {
+        label: "Bayes Filter Prediction",
+        tex: String.raw`P(X_k \mid \mathcal{Z}^{k-1}, \mathcal{U}^k) = \sum_{x_{k-1}} P(X_k \mid x_{k-1}, u_{k-1}) P(x_{k-1} \mid \mathcal{Z}^{k-1}, \mathcal{U}^{k-1})`,
+      },
+      {
+        label: "Bayes Filter Measurement Update",
+        tex: String.raw`P(X_k \mid \mathcal{Z}^k, \mathcal{U}^k) \propto L(X_k; z_k) P(X_k \mid \mathcal{Z}^{k-1}, \mathcal{U}^k)`,
+      },
+    ],
     nextLessonSlug: "value-iteration-smoothing",
     sketch: {
       type: "ekf-covariance",
@@ -484,7 +506,13 @@ def bayes_filter_step(prior_belief: np.ndarray, likelihood: np.ndarray, motion_s
     track: "Warehouse Logistics 2D",
     difficulty: "Hard",
     summary:
-      "Solve optimal 2D warehouse navigation via discounted Value Iteration (γ = 0.975, +100 goal reward at (35, 50), -50 shelf penalty) until error < 1e-5, and smooth trajectories with sparse normal equations X* = (AᵀA)⁻¹Aᵀb.",
+      "Solve optimal 2D warehouse navigation via discounted Value Iteration (γ = 0.975, +100 goal reward at (35, 50), -50 shelf penalty) until error < 1e-5, and smooth trajectories with sparse normal equations.",
+    equations: [
+      {
+        label: "Sparse Normal Equations",
+        tex: String.raw`X^* = \arg\min_X \frac{1}{2}\|AX - b\|^2 = (A^T A)^{-1} A^T b`,
+      },
+    ],
     sketch: {
       type: "warehouse-rfid",
       title: "Value Function V*(x,y) & Linear Factor-Graph Smoothing",

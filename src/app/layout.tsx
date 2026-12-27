@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 
@@ -33,9 +34,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-[#0B0D0E] text-[#F3F4F6] antialiased selection:bg-[#10B981]/25 selection:text-[#22C55E]`}
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-[#F4F4F0] text-[#0F172A] antialiased selection:bg-[#2563EB]/15 selection:text-[#2563EB]`}
       >
         <AppShell>{children}</AppShell>
       </body>

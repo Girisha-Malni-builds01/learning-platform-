@@ -8,7 +8,17 @@ export const PROJECT_3_LESSONS: LessonModule[] = [
     track: "Autonomous Vehicle Stack",
     difficulty: "Easy",
     summary:
-      "Compose and invert planar homogeneous transforms T ∈ SE(2) (T_02 = T_01 @ T_12, T⁻¹ = [Rᵀ, −Rᵀd; 0, 1]) and compute the Ackermann bicycle state derivative [v cosθ, v sinθ, (v/L) tanφ, φ̇].",
+      "Compose and invert planar homogeneous transforms T ∈ SE(2) and compute the Ackermann bicycle state derivative.",
+    equations: [
+      {
+        label: "Homogeneous Transform T ∈ SE(2)",
+        tex: String.raw`T = \begin{bmatrix} R & d \\ \mathbf{0}^T & 1 \end{bmatrix}, \quad T^{-1} = \begin{bmatrix} R^T & -R^T d \\ \mathbf{0}^T & 1 \end{bmatrix}`,
+      },
+      {
+        label: "Ackermann Steering Kinematics",
+        tex: String.raw`\dot{x} = v\cos\theta, \quad \dot{y} = v\sin\theta, \quad \dot{\theta} = \frac{v}{L}\tan\phi, \quad \dot{\phi} = u_2`,
+      },
+    ],
     nextLessonSlug: "lidar-ray-icp-svd",
     sketch: {
       type: "ackermann-se2",
@@ -314,7 +324,13 @@ def gauss_newton_1d_pose_step(x_init: np.ndarray, odom: np.ndarray, loop_meas: f
     track: "Autonomous Vehicle Stack",
     difficulty: "Hard",
     summary:
-      "Solve the 6×6 linear boundary-value system for a 5th-order lateral trajectory d(s) = Σ α_i sⁱ matching [d(0), d'(0), d''(0)] = [0, 0, 0] and [d(s_g), d'(s_g), d''(s_g)] = [d_g, 0, 0], minimizing integrated jerk ∫(d'''(τ))² dτ + βT.",
+      "Solve the 6×6 linear boundary-value system for a 5th-order lateral trajectory d(s) matching start/goal position, slope, and curvature, minimizing integrated lateral jerk.",
+    equations: [
+      {
+        label: "Lateral Jerk Cost Functional",
+        tex: String.raw`J(d) = \int_0^T \left(\frac{d^3 d(\tau)}{d\tau^3}\right)^2 d\tau + \beta T`,
+      },
+    ],
     sketch: {
       type: "ackermann-se2",
       title: "Frenet-Frame (s, d) Quintic Lane Change",

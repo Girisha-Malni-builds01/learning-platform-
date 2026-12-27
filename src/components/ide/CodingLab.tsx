@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/DesignPrimitives";
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-64 items-center justify-center bg-[#0B0D0E] font-mono text-xs text-[#6B7280]">
+    <div className="flex h-64 items-center justify-center bg-[#FAFAFC] font-mono text-xs text-[#64748B]">
       Loading Monaco Python IDE...
     </div>
   ),
@@ -51,13 +51,13 @@ export function CodingLab({
   };
 
   return (
-    <div className="rounded-xl border border-[#22272B] bg-[#121517] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22272B] px-4 py-2.5">
+    <div className="overflow-hidden rounded-xl border border-[#E2E5EC] bg-[#FFFFFF] shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E5EC] bg-[#F8F9FB] px-4 py-2.5">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#10B981]">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5B21B6]">
             MODALITY 03 // IN-BROWSER PYTHON + NUMPY LAB
           </span>
-          <h3 className="text-sm font-semibold text-[#F3F4F6]">
+          <h3 className="font-mono text-sm font-semibold text-[#0F172A]">
             {spec.functionName}()
           </h3>
         </div>
@@ -66,14 +66,14 @@ export function CodingLab({
           <button
             type="button"
             onClick={() => setCode(spec.starterCode)}
-            className="inline-flex items-center gap-1 rounded-md border border-[#22272B] bg-[#0B0D0E] px-2.5 py-1.5 font-mono text-xs text-[#9CA3AF] hover:text-[#F3F4F6] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[#E2E5EC] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-xs text-[#475569] hover:text-[#0F172A] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
           </button>
           <Button
             size="sm"
-            variant="primary"
+            variant="emerald"
             onClick={() => void handleRun()}
             disabled={status === "loading" || status === "running"}
           >
@@ -87,13 +87,13 @@ export function CodingLab({
         </div>
       </div>
 
-      <div className="h-64 border-b border-[#22272B] bg-[#0B0D0E]">
+      <div className="h-64 border-b border-[#E2E5EC] bg-[#FAFAFC]">
         <MonacoEditor
           height="100%"
           language="python"
           value={code}
           onChange={(v) => setCode(v ?? "")}
-          theme="vs-dark"
+          theme="vs"
           options={{
             minimap: { enabled: false },
             fontSize: 13,
@@ -104,14 +104,14 @@ export function CodingLab({
         />
       </div>
 
-      <div className="space-y-2 p-4 bg-[#0B0D0E]">
+      <div className="space-y-2 bg-[#F8F9FB] p-4">
         {errorMsg && (
-          <div className="rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 p-3 font-mono text-xs text-[#EF4444]">
+          <div className="rounded-lg border border-[#DC2626]/30 bg-[#FEF2F2] p-3 font-mono text-xs text-[#DC2626]">
             {errorMsg}
           </div>
         )}
         {!results && !errorMsg && (
-          <p className="font-mono text-xs text-[#6B7280]">
+          <p className="font-mono text-xs text-[#64748B]">
             Click Run Tests to execute NumPy verification in Pyodide.
           </p>
         )}
@@ -120,17 +120,17 @@ export function CodingLab({
             {results.map((r) => (
               <div
                 key={r.id}
-                className="flex items-center justify-between rounded-lg border border-[#22272B] bg-[#121517] px-3 py-2"
+                className="flex items-center justify-between rounded-lg border border-[#E2E5EC] bg-[#FFFFFF] px-3 py-2"
               >
                 <div className="flex items-center gap-2 font-mono text-xs">
                   {r.passed ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#059669]" />
                   ) : (
-                    <XCircle className="h-4 w-4 text-[#EF4444]" />
+                    <XCircle className="h-4 w-4 text-[#DC2626]" />
                   )}
-                  <span className="text-[#F3F4F6]">{r.label}</span>
+                  <span className="text-[#0F172A]">{r.label}</span>
                 </div>
-                <span className="font-mono text-[11px] text-[#9CA3AF]">
+                <span className="font-mono text-[11px] text-[#475569]">
                   {r.runtimeMs} ms
                 </span>
               </div>

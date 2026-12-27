@@ -20,22 +20,22 @@ export function SectionPlaceholder({
 }: SectionPlaceholderProps) {
   return (
     <div className="space-y-8">
-      <div className="space-y-2 border-b border-[#22272B] pb-6">
-        <div className="font-mono text-xs uppercase tracking-wider text-[#10B981]">
+      <div className="space-y-2 border-b border-[#E2E5EC] pb-6">
+        <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
           {eyebrow}
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#F3F4F6] sm:text-3xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
           {title}
         </h1>
-        <p className="max-w-2xl text-sm text-[#9CA3AF]">{description}</p>
+        <p className="max-w-2xl text-sm text-[#475569]">{description}</p>
       </div>
 
-      <div className="rounded-xl border border-[#22272B] bg-[#121517] p-6 sm:p-8">
+      <div className="rounded-xl border border-[#E2E5EC] bg-[#FFFFFF] p-6 shadow-xs sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[#22272B] bg-[#0B0D0E] px-3 py-1.5 font-mono text-xs text-[#9CA3AF]">
-              <Terminal className="h-3.5 w-3.5 text-[#10B981]" />
-              <span>Module scaffolded • Ready for curriculum content</span>
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[#E2E5EC] bg-[#F8F9FB] px-3 py-1.5 font-mono text-xs text-[#475569]">
+              <Terminal className="h-3.5 w-3.5 text-[#2563EB]" />
+              <span>Module ready • Light Blueprint Workbench</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => (

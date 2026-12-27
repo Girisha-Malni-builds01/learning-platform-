@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { NumericalQuizSpec } from "@/types/curriculum";
-import { KatexBlock } from "@/components/ui/KatexBlock";
+import { MathBlock } from "@/components/ui/Math";
 import { Button } from "@/components/ui/DesignPrimitives";
 
 export function NumericalQuiz({
@@ -46,12 +46,14 @@ export function NumericalQuiz({
   };
 
   return (
-    <div className="rounded-xl border border-[#22272B] bg-[#121517] p-4 space-y-4">
-      <div className="border-b border-[#22272B] pb-2.5">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#10B981]">
+    <div className="rounded-xl border border-[#E2E5EC] bg-[#FFFFFF] p-4 shadow-xs space-y-4">
+      <div className="border-b border-[#E2E5EC] pb-2.5">
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#059669]">
           MODALITY 05 // AUTO-GRADED CONCEPT &amp; NUMERICAL CHECK (±1% TOL)
         </span>
-        <h3 className="text-sm font-semibold text-[#F3F4F6]">{spec.title}</h3>
+        <h3 className="font-display text-sm font-semibold text-[#0F172A]">
+          {spec.title}
+        </h3>
       </div>
 
       <div className="space-y-4">
@@ -60,24 +62,24 @@ export function NumericalQuiz({
           return (
             <div
               key={q.id}
-              className="rounded-lg border border-[#22272B] bg-[#0B0D0E] p-4 space-y-3"
+              className="rounded-lg border border-[#E2E5EC] bg-[#F8F9FB] p-4 space-y-3"
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="text-xs leading-relaxed text-[#F3F4F6]">
-                  <span className="mr-2 font-mono text-[#10B981]">
+                <p className="text-xs leading-relaxed text-[#0F172A]">
+                  <span className="mr-2 font-mono font-semibold text-[#2563EB]">
                     Q{idx + 1}.
                   </span>
                   {q.prompt}
                 </p>
                 {submitted &&
                   (isCorrect ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#059669]" />
                   ) : (
-                    <XCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
+                    <XCircle className="h-4 w-4 shrink-0 text-[#DC2626]" />
                   ))}
               </div>
 
-              {q.formula && <KatexBlock tex={q.formula} />}
+              {q.formula && <MathBlock tex={q.formula} />}
 
               {q.kind === "numerical" ? (
                 <div className="flex items-center gap-2">
@@ -88,10 +90,10 @@ export function NumericalQuiz({
                       setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
                     }
                     placeholder="Enter numerical answer..."
-                    className="w-48 rounded-lg border border-[#22272B] bg-[#121517] px-3 py-1.5 font-mono text-xs text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
+                    className="w-48 rounded-lg border border-[#E2E5EC] bg-[#FFFFFF] px-3 py-1.5 font-mono text-xs text-[#0F172A] focus:border-[#2563EB] focus:outline-none"
                   />
                   {q.unit && (
-                    <span className="font-mono text-xs text-[#6B7280]">
+                    <span className="font-mono text-xs text-[#64748B]">
                       {q.unit}
                     </span>
                   )}
@@ -103,8 +105,8 @@ export function NumericalQuiz({
                       key={opt.id}
                       className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-xs cursor-pointer transition-colors ${
                         answers[q.id] === opt.id
-                          ? "border-[#10B981]/50 bg-[#10B981]/10 text-[#F3F4F6]"
-                          : "border-[#22272B] bg-[#121517] text-[#9CA3AF] hover:text-[#F3F4F6]"
+                          ? "border-[#2563EB] bg-[#EFF6FF] text-[#0F172A]"
+                          : "border-[#E2E5EC] bg-[#FFFFFF] text-[#475569] hover:text-[#0F172A]"
                       }`}
                     >
                       <input
@@ -115,7 +117,7 @@ export function NumericalQuiz({
                         onChange={() =>
                           setAnswers((prev) => ({ ...prev, [q.id]: opt.id }))
                         }
-                        className="accent-[#10B981]"
+                        className="accent-[#2563EB]"
                       />
                       <span>{opt.label}</span>
                     </label>
@@ -124,7 +126,7 @@ export function NumericalQuiz({
               )}
 
               {submitted && (
-                <p className="font-mono text-[11px] text-[#9CA3AF]">
+                <p className="font-mono text-[11px] text-[#475569]">
                   {q.explanation}
                 </p>
               )}
@@ -133,7 +135,7 @@ export function NumericalQuiz({
         })}
       </div>
 
-      <Button size="sm" variant="primary" onClick={handleGrade}>
+      <Button size="sm" variant="emerald" onClick={handleGrade}>
         Verify Mastery &amp; Unlock Next Step
       </Button>
     </div>

@@ -1,12 +1,17 @@
-import { SectionPlaceholder } from "@/components/layout/SectionPlaceholder";
+"use client";
 
-export default function DailyProblemPage() {
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+export default function RedirectToStudyPlans() {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace("/study-plans");
+  }, [router]);
+
   return (
-    <SectionPlaceholder
-      eyebrow="DAILY CHALLENGE • 01/01"
-      title="Daily Problem"
-      description="Today's challenge: Implement an on-manifold SO(3) Gauss-Newton rotation averaging step with numerical Jacobian verification."
-      tags={["Medium", "SO(3)", "Gauss-Newton", "Python / Eigen"]}
-    />
+    <div className="flex h-48 items-center justify-center font-mono text-xs text-[#475569]">
+      Redirecting to Study Plans...
+    </div>
   );
 }

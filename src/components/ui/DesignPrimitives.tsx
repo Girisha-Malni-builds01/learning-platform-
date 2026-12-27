@@ -3,9 +3,9 @@ import { Difficulty } from "@/data/study-plans";
 
 export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
   const styles: Record<Difficulty, string> = {
-    Easy: "bg-[#10B981]/10 text-[#10B981] border-[#10B981]/25",
-    Medium: "bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/25",
-    Hard: "bg-[#EF4444]/10 text-[#EF4444] border-[#EF4444]/25",
+    Easy: "bg-[#059669]/10 text-[#059669] border-[#059669]/25",
+    Medium: "bg-[#D97706]/10 text-[#B45309] border-[#D97706]/25",
+    Hard: "bg-[#DC2626]/10 text-[#DC2626] border-[#DC2626]/25",
   };
 
   return (
@@ -19,7 +19,7 @@ export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
 
 export function MonoTag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded border border-[#22272B] bg-[#0B0D0E] px-2 py-0.5 font-mono text-[11px] text-[#9CA3AF]">
+    <span className="inline-flex items-center rounded border border-[#E2E5EC] bg-[#F8F9FB] px-2 py-0.5 font-mono text-[11px] text-[#475569]">
       {children}
     </span>
   );
@@ -34,7 +34,7 @@ export function StepCounter({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded border border-[#22272B] bg-[#0B0D0E] px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[#F3F4F6] ${className}`}
+      className={`inline-flex items-center rounded border border-[#E2E5EC] bg-[#F8F9FB] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#0F172A] ${className}`}
     >
       {value}
     </span>
@@ -55,14 +55,14 @@ export function ProgressBar({
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#22272B]">
+      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E2E5EC]">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#22C55E] transition-all duration-300"
+          className="h-full rounded-full bg-[#059669] transition-all duration-300"
           style={{ width: `${pct}%` }}
         />
       </div>
       {showLabel && (
-        <span className="font-mono text-[11px] tabular-nums text-[#9CA3AF]">
+        <span className="font-mono text-[11px] tabular-nums text-[#475569]">
           {value}/{max}
         </span>
       )}
@@ -71,7 +71,7 @@ export function ProgressBar({
 }
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "emerald";
   size?: "sm" | "md";
 }
 
@@ -83,14 +83,16 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D0E] disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
+    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F4F0] disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 
   const variants = {
     primary:
-      "bg-[#10B981] text-[#052e1e] font-semibold hover:bg-[#22C55E] shadow-[0_0_20px_-6px_rgba(16,185,129,0.5)]",
+      "bg-[#2563EB] text-white font-semibold hover:bg-[#1D4ED8] shadow-xs",
+    emerald:
+      "bg-[#059669] text-white font-semibold hover:bg-[#047857] shadow-xs",
     secondary:
-      "bg-[#121517] text-[#F3F4F6] border border-[#22272B] hover:bg-[#181C1F] hover:border-[#2E353B]",
-    ghost: "text-[#9CA3AF] hover:text-[#F3F4F6] hover:bg-[#181C1F]",
+      "bg-[#FFFFFF] text-[#0F172A] border border-[#E2E5EC] hover:bg-[#F8F9FB] hover:border-[#CBD5E1] shadow-xs",
+    ghost: "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]",
   };
 
   const sizes = {
